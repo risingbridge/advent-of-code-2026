@@ -15,17 +15,24 @@ if (days.Count == 0)
     return;
 }
 
-var targetDay = args.Length > 0 && int.TryParse(args[0], out var requested)
-    ? days.First(d => d.DayNumber == requested)
+var exampleOnly = args.Contains("--example") || args.Contains("-e");
+var dayArg = args.FirstOrDefault(a => int.TryParse(a, out _));
+
+var targetDay = dayArg is not null
+    ? days.First(d => d.DayNumber == int.Parse(dayArg))
     : days.Last();
 
 Console.WriteLine($"=== Day {targetDay.DayNumber:D2} ===");
 
 RunPart("Example Part 1", () => targetDay.Part1(InputHelper.ReadExample(targetDay.DayNumber)));
 RunPart("Example Part 2", () => targetDay.Part2(InputHelper.ReadExample(targetDay.DayNumber)));
-Console.WriteLine();
-RunPart("Real Part 1   ", () => targetDay.Part1(InputHelper.ReadInput(targetDay.DayNumber)));
-RunPart("Real Part 2   ", () => targetDay.Part2(InputHelper.ReadInput(targetDay.DayNumber)));
+
+if (!exampleOnly)
+{
+    Console.WriteLine();
+    RunPart("Real Part 1   ", () => targetDay.Part1(InputHelper.ReadInput(targetDay.DayNumber)));
+    RunPart("Real Part 2   ", () => targetDay.Part2(InputHelper.ReadInput(targetDay.DayNumber)));
+}
 
 static void RunPart(string label, Func<object> solver)
 {

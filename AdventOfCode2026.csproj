@@ -16,9 +16,4 @@
     </None>
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Examples\" />
-    <Folder Include="Inputs\" />
-  </ItemGroup>
-
 </Project>
